@@ -112,4 +112,4 @@ Made with ❤️ by Samarthags
 ---
 
 
-https://samarthags.in
+https://samarthaags.in
