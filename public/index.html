@@ -5,34 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GitHub Wrapped | Samarth Gs</title>
 
-  <!-- Primary Meta Tags -->
   <meta name="title" content="GitHub Wrapped - Your Year in GitHub">
   <meta name="description" content="Discover your GitHub contributions, repositories, and highlights with GitHub Wrapped, developed by samarthags.in">
 
-  <!-- Author -->
   <meta name="author" content="samarthags.in">
 
-  <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://samarthags.in/githubwrapped">
   <meta property="og:title" content="GitHub Wrapped - Your Year in GitHub">
   <meta property="og:description" content="Discover your GitHub contributions, repositories, and highlights with GitHub Wrapped, developed by samarthags.in.">
   <meta property="og:image" content="https://i.ibb.co/8ngPrQjm/download.png">
 
-  <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://samarthags.in/githubwrapped">
   <meta property="twitter:title" content="GitHub Wrapped - Your Year in GitHub">
   <meta property="twitter:description" content="Discover your GitHub contributions, repositories, and highlights with GitHub Wrapped, developed by samarthags.in.">
   <meta property="twitter:image" content="https://i.ibb.co/8ngPrQjm/download.png">
 
-  <!-- Favicon / Icon -->
   <link rel="icon" type="image/png" href="https://i.ibb.co/8ngPrQjm/download.png">
 
-  <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-  <!-- Structured Data for Rich Snippets -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -531,7 +524,7 @@
     </div>
 
     <div class="wrapped-container" id="wrappedContainer">
-      <!-- Slides will be dynamically inserted here -->
+     
 
       <div class="nav-buttons">
         <button class="nav-button" id="prevButton" disabled>← Previous</button>
@@ -552,7 +545,7 @@
   </div>
 
   <script>
-    // DOM Elements
+
     const usernameInput = document.getElementById('usernameInput');
     const fetchButton = document.getElementById('fetchButton');
     const inputContainer = document.getElementById('inputContainer');
@@ -564,7 +557,6 @@
     const nextButton = document.getElementById('nextButton');
     const scrollIndicator = document.getElementById('scrollIndicator');
 
-    // State variables
     let stats = [];
     let currentSlideIndex = 0;
     let userData = null;
@@ -586,20 +578,19 @@
 
     async function fetchGitHubData(username) {
       try {
-        // Show loading state
+    
         inputContainer.classList.add('hidden');
         loadingContainer.style.display = 'flex';
         fetchButton.disabled = true;
         usernameInput.disabled = true;
 
-        // Show loading messages in sequence
+        
         let loadingIndex = 0;
         const loadingInterval = setInterval(() => {
           updateLoadingMessage(loadingIndex);
           loadingIndex++;
         }, 2000);
 
-        // Actual API call to your backend
         const response = await fetch(`/api/loc?username=${encodeURIComponent(username)}`);
         if (!response.ok) {
           throw new Error(await response.text());
@@ -690,46 +681,41 @@
     }
 
     function initializeSlides() {
-      // Clear existing slides
+      
       wrappedContainer.querySelectorAll('.wrapped-slide').forEach(slide => slide.remove());
 
-      // Create new slides
+      
       slides = stats.map((stat, index) => {
         const slide = createSlide(stat, index);
         wrappedContainer.insertBefore(slide, wrappedContainer.firstChild);
         return slide;
       });
 
-      // Show first slide
       showSlide(0);
     }
 
     function showSlide(index) {
       if (index < 0 || index >= slides.length) return;
 
-      // Hide all slides
       slides.forEach(slide => {
         slide.classList.remove('active');
       });
 
-      // Show selected slide
+  
       slides[index].classList.add('active');
       currentSlideIndex = index;
 
-      // Update navigation buttons
       prevButton.disabled = index === 0;
       nextButton.disabled = index === slides.length - 1;
 
-      // Update progress dots
       updateProgressDots();
 
-      // Show scroll indicator
       showScrollIndicator();
 
-      // Reset auto-advance timer
+  
       resetAutoAdvance();
 
-      // Add animation classes to new content
+      
       const animatedElements = slides[index].querySelectorAll('.animate-text');
       animatedElements.forEach((el, i) => {
         el.style.animationDelay = `${i * 0.2}s`;
@@ -771,22 +757,20 @@
     }
 
     function resetUI() {
-      // Clear input
-      usernameInput.value = '';
+          usernameInput.value = '';
 
-      // Reset containers
+      
       inputContainer.classList.remove('hidden');
       wrappedContainer.style.display = 'none';
 
-      // Enable controls
+      
       fetchButton.disabled = false;
       usernameInput.disabled = false;
 
-      // Focus on input
       usernameInput.focus();
     }
 
-    // Show scroll indicator only on the first slide
+    
     function showScrollIndicator() {
       if (currentSlideIndex === 0 && wrappedContainer.style.display === 'flex') {
         scrollIndicator.classList.add('visible');
@@ -806,13 +790,12 @@
         userData = await fetchGitHubData(username);
         stats = createStats(userData);
 
-        // Initialize slides
+  
         initializeSlides();
 
-        // Show wrapped container
+   
         wrappedContainer.style.display = 'flex';
 
-        // Show scroll indicator
         showScrollIndicator();
       } catch (error) {
         console.error('Error:', error);
@@ -821,7 +804,7 @@
       }
     }
 
-    // Event listeners
+    
     fetchButton.addEventListener('click', handleFetch);
     usernameInput.addEventListener('keypress', (e) => {
       if (e.key === 'Enter') handleFetch();
@@ -830,7 +813,7 @@
     prevButton.addEventListener('click', prevSlide);
     nextButton.addEventListener('click', nextSlide);
 
-    // Keyboard navigation
+    
     document.addEventListener('keydown', (e) => {
       if (wrappedContainer.style.display === 'flex') {
         if (e.key === 'ArrowRight') nextSlide();
@@ -838,7 +821,6 @@
       }
     });
 
-    // Swipe navigation for mobile
     let touchStartX = 0;
     let touchEndX = 0;
 
@@ -853,19 +835,18 @@
 
     function handleSwipe() {
       if (touchEndX < touchStartX - 50) {
-        nextSlide(); // Swipe left
+        nextSlide(); 
       }
       if (touchEndX > touchStartX + 50) {
-        prevSlide(); // Swipe right
+        prevSlide();
       }
     }
 
-    // Initialize with animations
+
     document.querySelectorAll('.animate-text').forEach((el, i) => {
       el.style.animationDelay = `${i * 0.2}s`;
     });
 
-    // Initialize
     resetUI();
   </script>
 </body>
