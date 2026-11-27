@@ -2,20 +2,18 @@ const express = require("express");
 const fetch = require("node-fetch");
 
 const app = express();
-app.use(express.static("public")); // Serve frontend files
+app.use(express.static("public")); 
 
-// Count LOC from file text
 function countLOC(content) {
   return content.split("\n").length;
 }
 
-// Endpoint: Get LOC for all repos of a user
+
 app.get("/loc/:username", async (req, res) => {
   const username = req.params.username;
   try {
     let page = 1, repos = [];
 
-    // Fetch all repos
     while (true) {
       const r = await fetch(`https://api.github.com/users/${username}/repos?per_page=100&page=${page}`);
       if (!r.ok) throw new Error("Failed to fetch repos");
