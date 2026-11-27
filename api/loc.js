@@ -10,12 +10,12 @@ export default async function handler(req, res) {
   };
 
   try {
-    // Get user profile
+
     const userRes = await fetch(`https://api.github.com/users/${username}`, { headers });
     if (!userRes.ok) throw new Error("User not found");
     const userData = await userRes.json();
 
-    // Get all repos
+ 
     let page = 1, repos = [];
     while (true) {
       const r = await fetch(`https://api.github.com/users/${username}/repos?per_page=100&page=${page}`, { headers });
@@ -38,7 +38,7 @@ export default async function handler(req, res) {
     for (const repo of repos) {
       totalStars += repo.stargazers_count;
 
-      // Languages
+
       const langRes = await fetch(repo.languages_url, { headers });
       if (langRes.ok) {
         const langs = await langRes.json();
@@ -47,7 +47,6 @@ export default async function handler(req, res) {
         }
       }
 
-      // Commits & Activity
       const commitRes = await fetch(`https://api.github.com/repos/${username}/${repo.name}/stats/commit_activity`, { headers });
       if (commitRes.ok) {
         const commitData = await commitRes.json();
@@ -61,7 +60,7 @@ export default async function handler(req, res) {
         }
       }
 
-      // Commit details (messages & hours)
+
       const commitsListRes = await fetch(`https://api.github.com/repos/${username}/${repo.name}/commits?per_page=50`, { headers });
       if (commitsListRes.ok) {
         const commitsList = await commitsListRes.json();
@@ -73,7 +72,6 @@ export default async function handler(req, res) {
         });
       }
 
-      // LOC calculation
       const filesRes = await fetch(`https://api.github.com/repos/${username}/${repo.name}/git/trees/${repo.default_branch}?recursive=1`, { headers });
       if (!filesRes.ok) continue;
       const filesData = await filesRes.json();
@@ -97,7 +95,7 @@ export default async function handler(req, res) {
       }
     }
 
-    // Helper: coding mood
+
     function getCodingMood(hours) {
       if (!hours.length) return "Unknown";
       const counts = {};
@@ -115,7 +113,7 @@ export default async function handler(req, res) {
       return `Night-time developer – ${percentage}% of commits between 10 PM and 5 AM`;
     }
 
-    // Helper: most common commit message
+  
     function getMostCommonCommit(messages) {
       if (!messages.length) return "No commits";
       const counts = {};
@@ -125,7 +123,6 @@ export default async function handler(req, res) {
       return Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
     }
 
-    // Helper: commit streak
     function getCommitStreak(dates) {
       if (!dates.length) return 0;
       const sortedDates = [...new Set(dates)].sort();
